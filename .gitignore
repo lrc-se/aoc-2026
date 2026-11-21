@@ -385,3 +385,4 @@ htmldocs/
 
 # AoC input
 input.txt
+!example-*/input.txt
