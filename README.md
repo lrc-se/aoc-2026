@@ -1,0 +1,69 @@
+Advent of Code 2026
+===================
+
+Solutions for the 2026 edition of [Advent of Code](https://adventofcode.com/).
+
+Included are .NET 11, good ol' JS, assembly and some SIMD, because why not.
+
+
+Setup
+-----
+
+The repo includes a number of base [examples](#examples) in C# and F# for .NET 11 as well as Node-based JavaScript, neither with any external dependencies, plus two special ones integrating [x64 assembly](#x64-assembly) with C#. As usual the idea is to reuse common infrastructure code between solutions, only modifying functions in the puzzle file and adding more files when necessary. The setup is very similar to [last year's](https://github.com/lrc-se/aoc-2025) common code, with the addition of JS and SIMD.
+
+Part selection is made via the first command line argument, which is recognized as follows (any other value will abort execution):
+
+- `part1`: only runs part one
+- `part2`: only runs part two
+
+The input file is passed in the second command line argument.
+
+### Run script
+
+The examples also include a shell script *run.sh*, which will time the execution of the solution. It has the following syntax:
+
+`run.sh part [mode] [testsuffix]`
+
+- `part`: which part to run
+- `mode`:
+  - `test`: activates test mode
+  - `rel`: builds the solution in release mode, where applicable
+  - `test-rel`: combines `test` and `rel`
+- `testsuffix`: suffix to add to test input filename when in test mode
+
+If the `mode` argument is omitted, the puzzle will be run in normal mode without release optimizations. Input is read from *input.txt* in normal mode, and from *input-testX.txt* in test mode where *X* is set to the value of `testsuffix`.
+
+### x64 assembly
+
+I've reused last year's C#/x64-asm integration template, which worked rather well. The plan is still to perform input loading and parsing in managed code and then offload the actual algorithm to native code. Hopefully it will see more use this time around!
+
+The run script for the asm examples includes build steps for assembling with NASM and linking with GoLink, both of which need to be in the current path. This build chain is specific for the `win64` platform and the actual assembly code also uses the `win64` calling convention, so both need to be adjusted for other platforms. (The reason why I have a *bash* script under `win64` in the first place is that I tend to use Git Bash for all repo-related things, AoC included.)
+
+### Examples
+
+This time I've manufactured a slightly more interesting example puzzle, with the following format:
+
+- __Part 1__: compute the sum of the numbers in the input
+- __Part 2__: compute the product of the lowest and highest number in the input
+
+The repo includes the following solution variants for this puzzle:
+
+- __F#__: fully functional
+- __JavaScript__: "half-functional", with JSDoc type annotations
+- __C#__: LINQ + imperative
+- __x64-asm__: two-element stride
+- __x64-asm with SIMD__: eight-element stride using AVX2, plus a manual memory management trick in the scaffolding C# in order to avoid paying the penalty of unaligned vector loads
+
+These will serve as templates for the actual puzzles, where I expect to use different ones depending on the nature of the problems and what I feel like on the day in question. We'll see how it goes.
+
+
+Puzzles
+-------
+
+TBA
+
+
+Conclusion
+----------
+
+TBA
