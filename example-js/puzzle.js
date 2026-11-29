@@ -32,7 +32,7 @@ export function runPartTwo(input) {
       acc.max = Math.max(acc.max, val);
       return acc;
     },
-    { min: Infinity, max: -Infinity },
+    { min: Infinity, max: -Infinity }
   );
   return minMax.min * minMax.max;
 }
