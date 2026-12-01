@@ -1,7 +1,7 @@
 Advent of Code 2026
 ===================
 
-Solutions for the 2026 edition of [Advent of Code](https://adventofcode.com/).
+[Solutions](#puzzles) for the 2026 edition of [Advent of Code](https://adventofcode.com/).
 
 Included are .NET 11, good ol' JS, assembly and some SIMD, because why not.
 
@@ -60,7 +60,9 @@ These will serve as templates for the actual puzzles, where I expect to use diff
 Puzzles
 -------
 
-TBA
+### Day 1 (C#)
+
+Soft LINQ start.
 
 
 Conclusion
