@@ -64,6 +64,13 @@ Puzzles
 
 Soft LINQ start.
 
+### Day 2 (JavaScript/F#)
+
+Two approaches:
+- __JS:__ First compute an index of all individual distances based on positions in a waypoints string segment and then use that in the traversal
+- __F#:__ Calculate individual distances during the traversal using (a kind of) modulo arithmetic on a smaller upfront initial index
+
+At this point in the game the performance difference isn't very noticeable.
 
 Conclusion
 ----------
