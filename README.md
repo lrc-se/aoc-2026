@@ -72,6 +72,10 @@ Two approaches:
 
 At this point in the game the performance difference isn't very noticeable.
 
+### Day 3 (C#)
+
+Using a coordinate hash set as per standard and a bunch of loops, only counting in positive directions to avoid duplicates.
+
 Conclusion
 ----------
 
