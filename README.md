@@ -76,6 +76,12 @@ At this point in the game the performance difference isn't very noticeable.
 
 Using a coordinate hash set as per standard and a bunch of loops, only counting in positive directions to avoid duplicates.
 
+### Day 4 (JavaScript)
+
+I first made a recursive solution which worked well for part 1, but then blew up in this year's first exponential explosion in part 2.
+Next up was a version based on enumerating possible periods for each color which was entirely workable, but still took a couple of seconds to run.
+Third time was the charm, in the form of a simple function which validates repeating segments of increasing length and completes in a jiffy.
+
 Conclusion
 ----------
 
