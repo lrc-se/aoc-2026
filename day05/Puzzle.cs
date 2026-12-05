@@ -1,5 +1,3 @@
-using System.Text.RegularExpressions;
-
 internal record Number(int Value);
 internal record Multiply(int Value);
 internal record Divide(int Value);
@@ -62,20 +60,17 @@ internal partial class Puzzle(string rawInput) : AocPuzzle<Button[], int>(rawInp
         return numbers;
     }
 
-    [GeneratedRegex(@"^(\d)->(\d)$")]
-    private static partial Regex ReplaceRegex { get; }
-
     protected override Button[] ParseInput(string rawInput)
         => rawInput.Split(' ')
             .Select<string, Button>(button => button[1..^1] switch
             {
                 "oct" => new Octal(),
                 "bksp" => new Backspace(),
-                string def when def.StartsWith('*') => new Multiply(int.Parse(def[1..])),
-                string def when def.StartsWith('/') => new Divide(int.Parse(def[1..])),
-                string def when ReplaceRegex.Match(def) is { Success: true } match
-                    => new Replace(match.Groups[1].Value[0], match.Groups[2].Value[0]),
-                string def => new Number(int.Parse(def))
+                ['*', char digit] => new Multiply(digit - 48),
+                ['/', char digit] => new Divide(digit - 48),
+                [char from, .."->", char to] => new Replace(from, to),
+                [char digit] => new Number(digit - 48),
+                _ => throw new NotSupportedException()
             })
             .ToArray();
 
