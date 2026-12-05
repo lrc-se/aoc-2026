@@ -82,6 +82,10 @@ I first made a recursive solution which worked well for part 1, but then blew up
 Next up was a version based on enumerating possible periods for each color which was entirely workable, but still took a couple of seconds to run.
 Third time was the charm, in the form of a simple function which validates repeating segments of increasing length and completes in a jiffy.
 
+### Day 5 (C#)
+
+Taking C# 15's new unions for a spin together with advanced pattern matching, in quite an F#-like manner.
+
 Conclusion
 ----------
 
