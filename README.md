@@ -86,6 +86,12 @@ Third time was the charm, in the form of a simple function which validates repea
 
 Taking C# 15's new unions for a spin together with advanced pattern matching, in quite an F#-like manner.
 
+### Day 6 (C#)
+
+Ugh, this was a rough one. I decided early on to call on good old Edsger D. for distance calculations and solved part 1 without much fuss by finding an edge midpoint and then checking which interior light sat at that same midpoint distance from it.
+For part 2 I really struggled with finding an approach that would allow for the different possible orientations, going through many versions which all gave more than one answer. At long last I settled on tracing another straight line from the three known coordinates towards the target until it *had* to turn in order to hit the correct length, which gave me two deltas and eight possible coordinates per source, so then it was a simple matter of identifying the one coordinate that appeared in all three sets. Whew.
+I'm sure there are more efficient ways of doing all of this, such as caching path length lookups, but both parts already exhibit noise-floor-adjacent speeds and I feel quite done with this day now...
+
 Conclusion
 ----------
 
