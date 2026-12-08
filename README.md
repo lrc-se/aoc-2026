@@ -92,6 +92,15 @@ Ugh, this was a rough one. I decided early on to call on good old Edsger D. for 
 For part 2 I really struggled with finding an approach that would allow for the different possible orientations, going through many versions which all gave more than one answer. At long last I settled on tracing another straight line from the three known coordinates towards the target until it *had* to turn in order to hit the correct length, which gave me two deltas and eight possible coordinates per source, so then it was a simple matter of identifying the one coordinate that appeared in all three sets. Whew.
 I'm sure there are more efficient ways of doing all of this, such as caching path length lookups, but both parts already exhibit noise-floor-adjacent speeds and I feel quite done with this day now...
 
+### Day 7
+
+*(In progress)*
+
+### Day 8 (JavaScript)
+
+Part 1 was easily solved by actually constructing the string, but I had a strong inkling of what part 2 would entail – and it did.
+Usually such big numbers involve a period of some kind, but I couldn't find one due to the reversals. Eventually I realized that I only needed to build as much of the string as was necessary to perform the append operation which would cover the password location, so a bit of math later I had a working solution which I then made more performant by pre-allocating a byte array and only storing character codes. It could be optimized further, but it "only" requires 28MB of memory and is very fast, so I'll leave it.
+
 Conclusion
 ----------
 
